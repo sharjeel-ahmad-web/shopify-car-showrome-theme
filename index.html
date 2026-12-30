@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Jimmy Auto Car</title>
+<meta name="claude:search" content="A car showroom website with real-time 3D cars. Visitors scroll through a neon hall of seven best-selling cars in Pakistan, walk around each one, change paint, watch a sales race, see air flow over the bodies, drag road cards, follow a buying dial and make a test-drive pass. Dark, cinematic, with huge wide lettering and coloured light walls.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f4f5f6;--dim:#a3a9b1;--go:#0b7d43;--go2:#0f9a54;--bg:#05070b;--mark:#ff8a1f}
+*{box-sizing:border-box;min-width:0}html{background:#05070b}
+body{margin:0;background:#05070b;color:var(--ink);font:400 16px/1.5 Archivo,'Archivo Black',Arial,sans-serif;font-family:Archivo,Arial,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.big{font-family:Archivo,'Archivo Black',Arial,sans-serif;font-weight:800;font-stretch:125%;line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,68px)}p{margin:0;max-width:44ch}button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:0;background:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+.btn{min-height:44px;padding:0 22px;background:var(--go);color:#fff;font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:var(--go2)}.btn.w{background:#fff;color:#0b0d10}.btn.w:hover{background:#dfe3e6}.btn.o{background:rgba(5,7,11,.4);box-shadow:inset 0 0 0 1.5px currentColor}.btn.o:hover{background:#fff;color:#0b0d10}
+#gl{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block;z-index:0}
+section{position:relative;z-index:1}.st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.pad{position:absolute;padding:0 clamp(16px,3vw,48px)}
+.u{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<style>
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:center;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s}
+header.off{transform:translateY(-110%)}
+.bar{display:flex;align-items:center;gap:4px;background:rgba(6,8,12,.86);height:52px;padding-left:18px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,14px 100%);padding-right:0}
+.logo{display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;color:#fff;margin-right:14px;line-height:1}
+.logo svg{width:92px;height:34px;display:block}
+nav{display:flex}nav a{color:var(--dim);text-decoration:none;font-size:14px;font-weight:600;padding:0 11px;height:52px;display:flex;align-items:center;position:relative;transition:color .2s}
+nav a:hover,nav a.on{color:#fff}nav a.on::after{content:"";position:absolute;left:11px;right:11px;bottom:8px;height:2px;background:var(--mark)}
+.bar .btn{height:52px;padding:0 34px 0 26px;clip-path:polygon(14px 0,100% 0,100% 100%,0 100%)}
+#mb{display:none;height:52px;padding:0 20px 0 12px;font-weight:600;align-items:center;gap:10px}
+#mb i{width:20px;height:9px;border-top:2px solid;border-bottom:2px solid;transition:height .2s}
+@media(max-width:900px){.bar{width:100%;clip-path:none;justify-content:space-between;padding-left:16px}#mb{display:flex}.bar>.btn{display:none}
+nav{position:fixed;inset:52px 0 auto;background:rgba(6,8,12,.97);flex-direction:column;padding:8px 16px 24px;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .35s,visibility .35s}nav.open{clip-path:inset(0);visibility:visible}
+nav a{height:54px;font-size:22px;font-weight:800;font-stretch:125%;padding:0}nav a.on::after{display:none}}
+#load{position:fixed;inset:0;z-index:30;display:grid;place-items:end center;padding-bottom:12vh;pointer-events:none;transition:opacity .6s}#load p{color:#8ea9d8;font-weight:600}
+#load.x{opacity:0}
+body.wait{overflow:hidden}body.wait header{opacity:0}
+</style>
+<div id="load" role="status"><p id="loadt">Opening the showroom</p></div>
+<header id="hd"><div class="bar">
+ <a class="logo" href="#top" aria-label="Jimmy Auto Car, top of page"><svg viewBox="0 0 184 68" fill="none"><path d="M4 30C24 27 34 24 48 15 66 4 104 1 128 10c14 5 24 13 34 16 9 2 15 3 18 8" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M58 17c14-7 42-8 58 0" stroke="#0f9a54" stroke-width="4" stroke-linecap="round"/><text x="4" y="58" font-family="Archivo,Archivo Black,Arial" font-weight="800" font-size="28" textLength="98" lengthAdjust="spacingAndGlyphs" fill="#fff" style="font-stretch:125%">JIMMY</text><text x="110" y="58" font-family="Archivo,Arial" font-weight="600" font-size="16" textLength="70" lengthAdjust="spacingAndGlyphs" fill="#fff">AUTO CAR</text></svg></a>
+ <nav id="nv"><a href="#showroom">Showroom</a><a href="#race">Sales race</a><a href="#air">Air</a><a href="#road">On the road</a><a href="#buying">Buying</a><a href="#seven">All seven</a></nav>
+ <a class="btn" href="#book">Book a drive</a><button id="mb" aria-expanded="false" aria-controls="nv">Menu <i></i></button>
+</div></header>
+
+<style>
+#showroom{height:1050vh}
+#hero{left:0;right:0;bottom:clamp(20px,5vh,56px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;transition:opacity .5s}
+#hero h1{font-size:clamp(34px,4.6vw,72px)}#hero p{color:#c9ced4;margin-top:12px}#hero .r{text-align:right;display:grid;gap:10px;justify-items:end;font-size:14px;color:var(--dim)}
+#hud{top:0;bottom:0;width:min(46%,520px);display:flex;flex-direction:column;justify-content:center;opacity:0;padding-top:12vh}
+#hud.R{right:0;background:linear-gradient(270deg,rgba(5,6,9,.88) 30%,transparent)}#hud.L{left:0;background:linear-gradient(90deg,rgba(5,6,9,.88) 30%,transparent)}
+.odo{display:flex;align-items:center;gap:3px;font-weight:700;font-size:15px}.odo span{width:21px;height:27px;background:#101318;overflow:hidden;box-shadow:inset 0 0 0 1px #2b3037;display:block}
+.odo span:nth-child(6){background:#8d4506}.odo span b{display:block;transition:transform .9s cubic-bezier(.2,.8,.2,1)}.odo span i{display:block;height:27px;line-height:27px;text-align:center;font-style:normal}.odo em{font-style:normal;font-size:14px;margin-left:8px;color:#d5d9dd}
+#hud .mk{margin-top:16px;font-weight:600}#hud h2{font-size:clamp(36px,4.6vw,72px);display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px}#hud h2 small{font-size:clamp(16px,1.5vw,22px);font-weight:600;color:var(--dim);letter-spacing:0;font-stretch:110%}
+#hud .ln{margin-top:14px;color:#cdd2d7;max-width:38ch}
+.nums{display:flex;gap:26px;margin:20px 0 24px}.nums div{font-weight:700;font-size:20px;line-height:1.2}.nums small{display:block;font-size:13px;font-weight:400;color:var(--dim)}
+#hud .btn{align-self:flex-start}
+#rul{left:0;right:0;bottom:14px;display:flex;opacity:0;transition:opacity .4s}
+#rul button{flex:1;padding:22px 2px 6px;font-size:13px;font-weight:600;color:#878e97;position:relative;min-height:54px;background:repeating-linear-gradient(90deg,#3a4048 0 1px,transparent 1px 10%) top/100% 7px no-repeat}
+#rul button.on{color:#fff}#rul i{position:absolute;top:0;width:3px;height:19px;background:var(--mark);left:0;transform:translateX(0)}
+#walk{position:absolute;z-index:5;right:0;top:0;bottom:0;width:min(33%,430px);min-width:330px;background:rgba(5,6,9,.9);padding:76px 26px 22px;display:flex;flex-direction:column;gap:14px;transform:translateX(102%);visibility:hidden;transition:transform .7s cubic-bezier(.2,.8,.2,1),visibility .7s;overflow:auto}
+.wk #walk{transform:none;visibility:visible}
+#walk h3{font-size:clamp(24px,2.1vw,32px)}#walk p{color:#c2c7cd;font-size:15px}
+.lab{display:flex;justify-content:space-between;font-size:14px;color:var(--dim)}.lab b{color:#fff;font-weight:600}
+.sw{display:flex;gap:4px}.sw button{flex:1;height:44px;max-width:64px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);position:relative;overflow:hidden}.sw button::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.4),transparent 45%,rgba(0,0,0,.35))}.sw button[aria-pressed=true]{outline:2px solid #fff;outline-offset:2px}
+.seg{display:flex;gap:2px}.seg button{flex:1;min-height:44px;background:#1a1e24;font-size:14px;font-weight:600;padding:0 8px}.seg button[aria-pressed=true]{background:#fff;color:#0a0c0f}
+.tog{width:52px;height:28px;background:#2a2f36;position:relative;transition:background .2s}.tog::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;background:#fff;transition:transform .2s}.tog[aria-pressed=true]{background:var(--go2)}.tog[aria-pressed=true]::after{transform:translateX(24px)}
+dl{margin:0;font-size:14px}dl div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #23272e;padding:8px 0}dt{color:var(--dim);flex:none}dd{margin:0;font-weight:600;text-align:right}
+.two{display:flex;gap:8px;margin-top:auto;padding-top:6px}.two .btn{flex:1;padding:0 10px}
+#back,#views{position:absolute;z-index:5;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}.wk #back,.wk #views{opacity:1;visibility:visible}
+#back{left:clamp(16px,3vw,48px);top:72px;background:rgba(5,7,11,.7)}#views{left:clamp(16px,3vw,48px);bottom:24px;display:flex;align-items:center;background:rgba(5,7,11,.7)}#views button{min-height:44px;padding:0 15px;font-size:14px;font-weight:600}#views button[aria-pressed=true]{background:#fff;color:#0a0c0f}#views span{color:var(--dim);font-size:14px;padding:0 14px}
+.wk #hud,.wk #rul,.wk #hero{opacity:0!important;pointer-events:none}
+#drag{position:absolute;inset:0;touch-action:pan-y}.wk #drag{touch-action:none;cursor:grab}
+body.lock{overflow:hidden}
+@media(max-width:800px){#hero{flex-direction:column;align-items:stretch;gap:18px}#hero .r{text-align:center;justify-items:stretch}
+#hud,#hud.L,#hud.R{left:0;right:0;width:auto;top:auto;bottom:0;padding-top:70px;padding-bottom:84px;display:block;background:linear-gradient(transparent,rgba(5,6,9,.9) 32%)}#hud .btn{width:100%}.nums{margin:12px 0 14px;gap:22px}.nums div{font-size:17px}#hud .ln{margin-top:8px;font-size:15px}#hud .mk{margin-top:8px}
+#rul{padding:0 8px;bottom:8px}#rul button{font-size:13px;letter-spacing:-.03em}
+#walk{top:47%;left:0;width:auto;min-width:0;padding:18px 16px 16px;background:rgba(6,8,11,.96);transform:translateY(102%)}#views{left:0;right:0;bottom:53%;justify-content:center;background:none}#views span{display:none}#views button{padding:0 11px;background:rgba(5,7,11,.6)}#back{top:62px}}
+</style>
+<section id="showroom"><div class="st" id="s0"><div id="drag"></div>
+ <div class="pad" id="hero"><div><h1>Pakistan’s seven<br>favourite cars</h1><p>Walk in, circle each one and pick its colour.</p></div><div class="r"><button class="btn" id="open">Open the showroom</button><span>or just keep scrolling</span></div></div>
+ <div class="pad" id="hud"><div class="odo u" aria-hidden="true"></div><div class="mk"></div><h2></h2><p class="ln"></p><div class="nums u"></div><button class="btn" id="go">Walk around it</button></div>
+ <div class="pad" id="rul"></div>
+ <button class="btn o" id="back">Back to the hall</button><div id="views"></div>
+ <aside id="walk" aria-label="Car details"><h3></h3><p class="ln"></p><div class="lab"><span>Paint</span><b id="pn"></b></div><div class="sw" id="ps"></div><div class="lab"><span>Light wall</span></div><div class="seg" id="wl"></div><div class="lab" style="align-items:center"><span>Headlights</span><button class="tog" id="hl" aria-pressed="true" aria-label="Headlights"></button></div><dl></dl><div class="two"><button class="btn o" id="pv">Previous</button><button class="btn" id="nx">Next car</button></div></aside>
+</div></section>
+
+<style>
+#race{height:240vh;color:#0c0f13}#race .t{top:76px;left:0}#race .t p{margin-top:12px;color:#3a424b}
+#clk{right:0;top:70px;text-align:right}#clk .big{font-size:clamp(48px,8.4vw,136px)}#clk .btn{color:#0c0f13;background:none}#clk .btn:hover{background:#0c0f13;color:#fff}
+#rows{left:0;right:0;bottom:18px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 14px}#rows div{border-top:4px solid #c4cad0;padding-top:8px;position:relative}#rows div::before{content:"";position:absolute;left:0;top:-4px;height:4px;width:var(--w,0%);background:var(--c)}
+#rows b{font-size:clamp(17px,1.9vw,28px);font-weight:800;font-stretch:125%;display:block;line-height:1.1;letter-spacing:-.02em}#rows span{font-size:14px;font-weight:600}#rows small{display:block;font-size:13px;color:#4d5660;line-height:1.3}#rows p{grid-column:1/-1;font-size:13px;color:#4d5660;max-width:none;margin-top:10px}
+@media(max-width:800px){#race .t{right:0}#clk{top:auto;bottom:366px;left:0;right:0;display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:flex-end}#clk .big{font-size:52px}#rows{grid-template-columns:1fr;gap:0;bottom:12px}#rows div{border-top-width:3px;padding:5px 0 6px;display:flex;align-items:baseline;gap:8px}#rows div::before{top:-3px;height:3px}#rows b{order:3;margin-left:auto;font-size:17px}#rows small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#rows p{margin-top:4px}}
+</style>
+<section id="race"><div class="st" id="s1"><div class="pad t"><h2>The sales race</h2><p>One year, seven lanes. Each car travels as far as its 2026 sales carry it.</p></div>
+ <div class="pad" id="clk"><div class="big" id="mon">Jan</div><button class="btn o" id="again">Race again</button></div><div class="pad u" id="rows"></div></div></section>
+
+<style>
+#air{height:560vh}#at{top:86px;left:0;transition:opacity .4s}#at p{margin-top:14px;color:#b9c8e6}
+#ac{left:0;right:0;bottom:clamp(20px,4vh,40px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;opacity:0;transition:opacity .4s}#ac h3{font-size:clamp(26px,3vw,46px);margin:4px 0 10px}#ac p{color:#b9c8e6}#ac .r{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:flex-end}
+#key{font-size:13px;color:#b9c8e6;width:150px;display:flex;justify-content:space-between;flex-wrap:wrap}#key::before{content:"";flex:0 0 100%;height:4px;margin-bottom:5px;background:linear-gradient(90deg,#1b3cff,#dfe5f2 50%,#ff2020)}#key[hidden]{display:none}
+#an{display:flex;gap:4px}#an button{min-height:44px;padding:0 10px;font-size:14px;font-weight:600;color:#8fa3c9}#an button.on{color:#fff;box-shadow:inset 0 -2px #fff}
+@media(max-width:800px){#ac{flex-direction:column;align-items:stretch}#ac .r{justify-content:space-between;gap:10px}#an{flex:0 0 100%;justify-content:space-between}}
+</style>
+<section id="air"><div class="st" id="s2"><div class="pad" id="at"><h2>Let the air<br>do the drawing</h2><p>Lines of smoke follow each roofline. Move across the screen to push them.</p></div>
+ <div class="pad" id="ac"><div><span id="acc"></span><h3></h3><p></p></div><div class="r"><div id="key" hidden><span>Air pulls</span><span>Air pushes</span></div><button class="btn o" id="prs" aria-pressed="false">Show the pressure</button><div id="an"></div></div></div></div></section>
+
+<style>
+#road{height:100vh;height:100svh;overflow:hidden;background:#0b5a35;transition:background .8s;touch-action:pan-y;user-select:none;cursor:grab}#road:active{cursor:grabbing}
+#road .t{top:80px;left:0}#road .r{right:0;top:84px;display:grid;gap:12px;justify-items:end}#road .r p{max-width:34ch;font-size:15px}
+.arr{display:flex;gap:4px;align-items:center}.arr button{width:48px;height:44px;background:rgba(0,0,0,.28);font-size:20px}.arr button:hover{background:rgba(0,0,0,.5)}.arr span{font-weight:700;margin-right:14px}
+.cd{position:absolute;left:0;top:0;width:var(--cw);height:calc(var(--cw)*1.22);background:#111 center/cover;will-change:transform;box-shadow:0 18px 40px rgba(0,0,0,.35);overflow:hidden}.cd::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.cd div{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}.cd h3{font-size:24px}.cd p{font-size:14px;margin:6px 0 12px;color:#e4e7ea}.cd button{min-height:44px;padding:0 18px;background:#fff;color:#0b0d10;font-weight:600;font-size:14px}
+#rd{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#full{position:absolute;inset:0;z-index:4;background:#000 center 60%/cover;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;display:flex;align-items:flex-end}#full.on{opacity:1;visibility:visible}#full>div{width:100%;padding:90px clamp(16px,3vw,48px) 34px;background:linear-gradient(transparent,rgba(0,0,0,.85));display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}#full p{margin-top:10px}
+@media(max-width:800px){#road .r{top:auto;bottom:18px;left:0;justify-items:stretch}#road .r p{display:none}.arr span{margin-right:auto}}
+</style>
+<section id="road" tabindex="0" aria-label="Road cards, use left and right arrow keys"><svg id="rd" aria-hidden="true"></svg><div id="cds"></div>
+ <div class="pad t"><h2>Made for<br>these roads</h2></div><div class="pad r"><p>Eight drives, seven cars. Throw the cards and they lean into the bend.</p><div class="arr"><span class="u" id="spd">Drag to drive</span><button id="rl" aria-label="Previous drive">←</button><button id="rr" aria-label="Next drive">→</button></div></div>
+ <div id="full"><div><div><h2></h2><p></p></div><button class="btn w" id="fx">Back to the road</button></div></div></section>
+
+<style>
+#buying{height:620vh;background:#08090c}#dial{position:absolute;inset:0;width:100%;height:100%}#bt{top:84px;left:0;width:min(330px,30vw)}#bt h2{font-size:clamp(30px,3.2vw,52px)}#bt p{margin-top:12px;color:#c3c8ce}
+#rpm{position:absolute;left:0;right:0;text-align:center;bottom:clamp(26px,5vh,56px)}#rpm .big{font-size:clamp(34px,4.4vw,68px)}#rpm small{display:block;color:var(--dim);font-size:14px}
+@media(max-width:800px){#bt{right:0;width:auto}#rpm{bottom:auto;top:61%}}
+</style>
+<section id="buying"><div class="st" id="s4"><canvas id="dial" aria-hidden="true"></canvas><div class="pad" id="bt" aria-live="polite"><h2></h2><p></p></div><div id="rpm"><div class="big u">900</div><small>r/min</small></div></div></section>
+
+<style>
+#seven{height:260vh}#seven .st{color:#0d0f12}#seven .n{color:#f4f5f6}#sl button{position:absolute;transform:translate(-50%,0);font-weight:700;font-size:clamp(14px,1.3vw,19px);font-stretch:115%;min-height:44px;padding:0 8px;text-align:center}
+#sb{left:0;right:0;bottom:clamp(18px,4vh,40px)}#sb .big{font-size:clamp(60px,14.5vw,250px);line-height:.95;white-space:nowrap}#sb div:last-child{display:flex;justify-content:space-between;gap:20px;font-weight:600;margin-top:8px}
+@media(max-width:800px){#sb{top:74px;bottom:auto}#sb .big{font-size:clamp(40px,13.5vw,60px)}#sb div:last-child{font-size:14px;font-weight:400}#sl button{transform:translate(0,-50%);text-align:left}#sl small{display:block;font-size:13px;font-weight:400;opacity:.8}}
+@media(min-width:801px){#sl small{display:none}}
+</style>
+<section id="seven"><div class="st" id="s5"><div id="sl"></div><div class="pad" id="sb"><div class="big">All seven</div><div><span id="s1l">Pick a car to walk around it.</span><span id="s1r" class="u"></span></div></div></div></section>
+
+<style>
+#book{min-height:100vh;min-height:100svh}#s6{position:sticky;top:0;height:100vh;height:100svh}#book .in{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);gap:24px;padding:80px clamp(16px,3vw,48px) 24px;align-items:center;grid-template-rows:minmax(0,1fr)}
+#bl{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}#thumbs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}#thumbs button{flex:1 0 88px;background:rgba(10,12,16,.82);padding:6px 6px 8px;font-size:13px;font-weight:600;text-align:left}#thumbs button[aria-pressed=true]{background:#fff;color:#0b0d10}#thumbs img{width:100%;display:block;aspect-ratio:2/1;object-fit:contain}
+.tk{color:#0d1013;position:relative;filter:drop-shadow(0 18px 40px rgba(0,0,0,.45))}.tk>div{background:#eef0f1;padding:14px 18px}.tk .a{-webkit-mask:radial-gradient(circle 9px at 0 100%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 100%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 100%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 100%,#0000 98%,#000) right/51% 100% no-repeat}
+.tk .b{border-top:2px dashed #a8afb6;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-origin:0 0}.tk.cut .b{transform:translate(4px,12px) rotate(2.6deg)}
+.tk .h{display:flex;justify-content:space-between;font-size:13px;font-weight:600}.tk h3{font-size:34px;margin:4px 0 8px}#ti{margin:0 -18px;height:clamp(76px,15vh,132px);position:relative;overflow:hidden;background:#fff}#ti::before{content:"";position:absolute;inset:0;background:var(--c);clip-path:polygon(0 62%,100% 8%,100% 78%,0 100%)}#ti img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.tk .lab{color:#4b545d;margin:10px 0 6px}.tk .lab b{color:#0d1013}.tk .sw button{height:36px}.tk .sw button[aria-pressed=true]{outline-color:#0d1013}
+.tk input{width:100%;border:0;border-bottom:2px solid #0d1013;background:none;font-size:20px;font-weight:700;height:44px;border-radius:0;padding:0}.tk label{font-size:14px;color:#4b545d}
+#days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}#days button{min-height:50px;background:#dcdfe2;font-size:13px;line-height:1.2;padding:0}#days b{display:block;font-size:16px}#days button[aria-pressed=true]{background:#0d1013;color:#fff}.tk .btn{width:100%;margin-top:10px}@media(max-height:760px){.tk h3{font-size:26px;margin:0 0 4px}.tk .lab{margin:6px 0 4px}#days button{min-height:44px}.tk>div{padding:10px 18px}}.tk small{display:block;font-size:13px;color:#4b545d;text-align:center;margin-top:8px}
+.tk .done{display:none}.tk.cut .form{display:none}.tk.cut .done{display:block}.done h4{margin:0 0 2px;font-size:24px;font-weight:800;font-stretch:125%;overflow-wrap:anywhere}
+@media(max-width:800px){#s6{height:62vh;height:62svh}#book .in{position:relative;inset:auto;display:block;margin-top:-62vh;margin-top:-62svh;padding:76px 16px 40px;z-index:1}#bl{height:calc(62svh - 90px);margin-bottom:16px}#thumbs button{flex:0 0 104px}}
+</style>
+<section id="book"><div id="s6"></div><div class="in"><div id="bl"><h2>Take one<br>for a drive</h2><div id="thumbs"></div></div>
+ <div class="tk" id="tk"><div class="a"><div class="h"><span>Jimmy Auto Car</span><span id="tm"></span></div><h3 id="tn"></h3><div id="ti"><img alt="" id="tim"></div><div class="lab"><span>Paint</span><b id="tpn"></b></div><div class="sw" id="tps"></div></div>
+ <div class="b"><div class="form"><label for="who">Driver</label><input id="who" maxlength="16" placeholder="Your name" autocomplete="off"><div class="lab"><span>Day</span><b id="dl"></b></div><div id="days"></div><button class="btn" id="mk">Make my pass</button></div>
+ <div class="done"><span>Driver</span><h4 id="dn"></h4><b id="dd"></b><button class="btn" id="cp">Copy pass details</button><button class="btn o" id="bb" style="background:none;color:#0d1013">Bring it back</button></div><small id="nt">Preview only. No booking is sent yet.</small></div></div></div></section>
+
+<style>
+#end{height:160vh}#end .st{cursor:crosshair}#eh{left:0;right:0;bottom:0;padding-bottom:22px;background:linear-gradient(transparent,#07080a 34%);padding-top:70px}#eh .r1{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}#eh h3{font-size:clamp(20px,2vw,28px)}#eh .bs{display:flex;gap:8px}
+#pk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:18px 0}#pk button{text-align:left;font-weight:700;font-size:15px;min-height:44px;border-top:2px solid #333a42}#pk button[aria-pressed=true]{border-color:var(--mark)}
+#eh .fine{display:grid;grid-template-columns:1fr 1fr;gap:8px 32px;font-size:13px;color:var(--dim)}#eh .fine p{max-width:75ch}#eh .fine a{color:#d7dbe0}
+@media(max-width:800px){#pk{grid-template-columns:repeat(4,minmax(0,1fr))}#eh .fine{grid-template-columns:1fr}#eh .bs{width:100%}#eh .bs .btn{flex:1;padding:0 8px}}
+#nogl{display:none;position:fixed;inset:0;z-index:40;background:#05070b;place-content:center;text-align:center;padding:24px}
+</style>
+<section id="end"><div class="st" id="s7"><div class="pad" id="eh"><div class="r1"><h3 id="dc">Press anywhere. The car drives there, letters or not.</h3><div class="bs"><button class="btn o" id="up">Stand them up</button><a class="btn w" href="#top">Back to the top</a></div></div><div id="pk"></div>
+ <div class="fine"><p>Sales are January to November 2026 PAMA figures, <a href="https://www.pakwheels.com/blog/2026-car-sales-wrapped-pakistans-auto-market-grew-by-nearly-34/">reported by PakWheels</a>. PAMA groups some models, so Corolla, City, H6 and Fortuner carry their whole group’s total. Kia and Changan are not in that report.</p><p>The 3D bodies are our own simplified models, not the makers’ designs. Car names belong to their makers, and Jimmy Auto Car is not affiliated with them. Specifications vary by variant. Confirm before you buy.</p></div></div></div></section>
+<div id="nogl"><h2>This page needs 3D graphics</h2><p>Turn on hardware acceleration in your browser, then reload.</p></div>
+<script src="engine.js"></script><script src="cars.js"></script><script src="app.js"></script>
+</body></html>
